@@ -151,6 +151,9 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
 // Usá solo versiones con datos anonimizados: todo lo de acá queda público.
 const TABLEROS = [
   // { titulo: "Nombre del tablero", descripcion: "Qué pregunta responde y qué muestra.", herramientas: ["Power Query", "DAX"], captura: "powerbi/tablero.png", url: "", pbix: "powerbi/tablero.pbix" },
+  { titulo: "Seguimiento nominalizado de pediatría", descripcion: "Seguimiento nominal de recién nacidos en un sistema de salud público: población general, población objetivo por circuito, indicadores por efector (controles, alertas, turnos programados, vacunación) e informe ejecutivo mensual. Filtros por área, equipo, centro de salud, efector, edad y cobertura. Réplica con datos ficticios y nombres genéricos.", captura: "powerbi/ped.png" },
+  { titulo: "Medidor de tiempo de otorgamiento de turnos", descripcion: "Cuántos segundos tarda cada etapa al otorgar un turno (identificación del paciente, búsqueda de agenda, selección de horario y confirmación), por día, por día de la semana y por franja horaria, con demora promedio y reportes de lentitud. Réplica con datos ficticios.", captura: "powerbi/gde.png" },
+  { titulo: "Turnos otorgados, atendidos y demanda insatisfecha", descripcion: "Gestión de turnos de una red de salud: turnos por día, por usuario y por prestación, ranking de atendidos por efector, efectores por comuna y demanda insatisfecha por efector y prestación. Réplica con datos ficticios y nombres genéricos.", captura: "powerbi/tur.png" },
 ];
 
 const lista = document.getElementById("pbi-list");
