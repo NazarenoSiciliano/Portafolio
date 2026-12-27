@@ -145,15 +145,15 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
 
 <script>
 // Cómo sumar un tablero (ver README › Power BI):
-//   captura: imagen en powerbi/ (ej. "powerbi/ventas.png")  → siempre se muestra
+//   capturas: imágenes en powerbi/ (ej. ["powerbi/ventas.png"]) → una por página del tablero
 //   url:     link de "Publicar en la web" (opcional)          → si está, se muestra interactivo
 //   pbix:    archivo .pbix anonimizado en powerbi/ (opcional) → botón de descarga
 // Usá solo versiones con datos anonimizados: todo lo de acá queda público.
 const TABLEROS = [
-  // { titulo: "Nombre del tablero", descripcion: "Qué pregunta responde y qué muestra.", herramientas: ["Power Query", "DAX"], captura: "powerbi/tablero.png", url: "", pbix: "powerbi/tablero.pbix" },
-  { titulo: "Seguimiento nominalizado de pediatría", descripcion: "Seguimiento nominal de recién nacidos en un sistema de salud público: población general, población objetivo por circuito, indicadores por efector (controles, alertas, turnos programados, vacunación) e informe ejecutivo mensual. Filtros por área, equipo, centro de salud, efector, edad y cobertura. Réplica con datos ficticios y nombres genéricos.", captura: "powerbi/ped.png" },
-  { titulo: "Medidor de tiempo de otorgamiento de turnos", descripcion: "Cuántos segundos tarda cada etapa al otorgar un turno (identificación del paciente, búsqueda de agenda, selección de horario y confirmación), por día, por día de la semana y por franja horaria, con demora promedio y reportes de lentitud. Réplica con datos ficticios.", captura: "powerbi/gde.png" },
-  { titulo: "Turnos otorgados, atendidos y demanda insatisfecha", descripcion: "Gestión de turnos de una red de salud: turnos por día, por usuario y por prestación, ranking de atendidos por efector, efectores por comuna y demanda insatisfecha por efector y prestación. Réplica con datos ficticios y nombres genéricos.", captura: "powerbi/tur.png" },
+  // { titulo: "Nombre del tablero", descripcion: "Qué pregunta responde y qué muestra.", herramientas: ["Power Query", "DAX"], capturas: ["powerbi/tablero.png"], url: "", pbix: "powerbi/tablero.pbix" },
+  { titulo: "Turnos otorgados, atendidos y demanda insatisfecha", descripcion: "Gestión de turnos de una red de salud: mapa de efectores por comuna, ranking de atendidos, oferta y sobreturnos por agenda, turnos por día, usuario y prestación, y demanda insatisfecha de consultas e imágenes. Réplica con datos ficticios y nombres genéricos.", capturas: ["powerbi/turnos-mapa.png", "powerbi/turnos-otorgados.png", "powerbi/demanda-insatisfecha.png"] },
+  { titulo: "Seguimiento nominalizado de pediatría", descripcion: "Seguimiento nominal de recién nacidos en un sistema de salud público: población general, indicadores por efector (controles, alertas, turnos programados, vacunación y estudios), población objetivo por circuito e informe ejecutivo mensual. Réplica con datos ficticios y nombres genéricos.", capturas: ["powerbi/pediatria-circuitos.png", "powerbi/pediatria-indicadores.png", "powerbi/pediatria-poblacion.png", "powerbi/pediatria-ejecutivo.png"] },
+  { titulo: "Medidor de tiempo de otorgamiento de turnos", descripcion: "Cuántos segundos tarda cada etapa al otorgar un turno (identificación del paciente, búsqueda de agenda, selección de horario y confirmación), por día y por día de la semana, con demora promedio y reportes de lentitud. Réplica con datos ficticios.", capturas: ["powerbi/medidor-tiempos.png"] },
 ];
 
 const lista = document.getElementById("pbi-list");
@@ -170,9 +170,13 @@ for (const t of TABLEROS) {
   if (t.url) {
     const f = card.appendChild(document.createElement("iframe"));
     Object.assign(f, { className: "pbi", src: t.url, title: t.titulo, loading: "lazy", allowFullscreen: true });
-  } else if (t.captura) {
-    const img = card.appendChild(document.createElement("img"));
-    Object.assign(img, { className: "pbi-shot", src: t.captura, alt: "Captura del tablero " + t.titulo, loading: "lazy" });
+  } else {
+    (t.capturas || []).forEach((src, i) => {
+      const a = card.appendChild(document.createElement("a"));
+      a.href = src;
+      const img = a.appendChild(document.createElement("img"));
+      Object.assign(img, { className: "pbi-shot", src, alt: `Captura ${i + 1} del tablero ${t.titulo}`, loading: "lazy" });
+    });
   }
   const tags = card.appendChild(document.createElement("div"));
   tags.className = "tags";

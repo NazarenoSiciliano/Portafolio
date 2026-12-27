@@ -12,11 +12,11 @@ Cada tablero se agrega en el array `TABLEROS` al final de `index.html`:
 
 ```js
 { titulo: "Turnos de laboratorio", descripcion: "Qué pregunta responde y qué muestra.",
-  herramientas: ["Power Query", "DAX"], captura: "powerbi/turnos.png",
+  herramientas: ["Power Query", "DAX"], capturas: ["powerbi/turnos.png"],
   url: "", pbix: "powerbi/turnos.pbix" }
 ```
 
-- **captura** (recomendado): PNG del tablero. Se ve siempre, carga rápido y no depende de Power BI.
+- **capturas** (recomendado): PNG del tablero, uno por página. Se ve siempre, carga rápido y no depende de Power BI.
 - **url** (opcional): link de *Archivo › Insertar informe › Publicar en la web*. Si está, se muestra el tablero interactivo en lugar de la captura. Requiere licencia Pro o que tu organización lo permita, y **el informe queda público para cualquiera**.
 - **pbix** (opcional): el archivo para descargar, para quien quiera ver el modelo y las medidas DAX.
 
